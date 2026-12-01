@@ -1,4 +1,4 @@
-# Force rebuild v3
+# Force rebuild v4
 FROM python:3.12-slim
 
 # Unset proxy for the build phase so apt-get doesn't fail
@@ -20,12 +20,12 @@ ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-# Install Python deps first (better layer caching)
+# Install Python deps
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Add SOCKS5 support explicitly just in case requirements missed it
-RUN pip install "python-telegram-bot[socks]"
+# FORCE install the missing SOCKS packages
+RUN pip install socksio httpx[socks] "python-telegram-bot[socks]"
 
 # Copy source code
 COPY . .
