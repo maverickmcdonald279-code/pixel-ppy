@@ -2,3 +2,4 @@ python-telegram-bot[socks]
 playwright
 requests[socks]
 python-dotenv
+httpx[socks]
