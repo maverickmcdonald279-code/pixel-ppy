@@ -1,3 +1,4 @@
+# Force rebuild v3
 FROM python:3.12-slim
 
 # Unset proxy for the build phase so apt-get doesn't fail
@@ -23,7 +24,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Add SOCKS5 support for Telegram Bot
+# Add SOCKS5 support explicitly just in case requirements missed it
 RUN pip install "python-telegram-bot[socks]"
 
 # Copy source code
