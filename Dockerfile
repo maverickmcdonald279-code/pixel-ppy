@@ -1,5 +1,9 @@
 FROM python:3.12-slim
 
+# Unset proxy for the build phase so apt-get doesn't fail
+ENV HTTP_PROXY=""
+ENV HTTPS_PROXY=""
+
 # Install Chromium and dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     chromium \
@@ -20,6 +24,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy source code
-COPY config.py device_simulator.py google_automation.py main.py ./
+COPY . .
 
+# Start the bot
 CMD ["python", "main.py"]
